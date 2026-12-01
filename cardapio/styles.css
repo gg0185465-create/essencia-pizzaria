@@ -864,3 +864,8 @@ body.high-contrast .cross-note { color: #000000; background: #ffffff; border-lef
 /* "incluído" no resumo escuro do montador (contraste 2,3:1 → claro) */
 #builder-summary .summary-list li span { color: #d7e4dc; }
 body.high-contrast #builder-summary .summary-list li span { color: inherit; }
+
+/* Logo nova (dez/2026) */
+.brand-logo.brand-logo-nova { width: auto; height: 56px; }
+@media (max-width: 760px) { .brand-logo.brand-logo-nova { height: 44px; } }
+.footer-brand-block img { padding: 0; background: none; border-radius: 0; }

@@ -21,6 +21,21 @@ O cardápio (`cardapio/styles.css`) e o painel (`cardapio/admin.html`) usam os m
 
 **Alto contraste** (`body.high-contrast`): fundo preto, texto branco, destaque amarelo `#ffe100`. No cardápio o alto contraste é branco e preto.
 
+## Logo (desde dez/2026)
+
+A logo oficial de todo o TCC é a arte "Essência / PIZZARIA" em letra cursiva, com a fatia de pizza colorida e os raios em cima e as quatro faixas (azul, amarelo, verde, vermelho) ao lado de "PIZZARIA". Arquivos em `assets/`:
+
+| Arquivo | Uso |
+|---|---|
+| `logo-essencia-claro.png` | fundos claros: cabeçalho de todas as páginas e do cardápio (letras em `--green-950`) |
+| `logo-essencia-escuro.png` | fundos escuros: rodapés (letras creme, como na arte) |
+| `logo-essencia-1cor.png` | impressão em uma cor (verde) na tampa da caixa |
+| `logo-essencia-placa.jpg` | a arte original com o fundo verde, usada como placa na parede do 3D |
+| `logo-essencia-marca.png` | só a fatia: painel, página 404, marca-d'água do plano |
+| `favicon-essencia-64.png`, `apple-touch-icon.png` | ícone da aba e do celular |
+
+A logo já traz o nome, então o cabeçalho não repete "Essência / Pizzaria inclusiva" em texto. O link do cabeçalho tem `aria-label`; no rodapé, a imagem tem `alt="Essência Pizzaria"`. Os arquivos `logo-essencia.svg` e `logo-essencia-marca.svg` são da logo antiga e não são mais usados.
+
 ## Tipografia
 
 - Fonte única: **Atkinson Hyperlegible** (feita para baixa visão), 400 e 700.

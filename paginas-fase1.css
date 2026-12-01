@@ -29,7 +29,8 @@
 .lid { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 0; transform: translateZ(calc(var(--h) / 2)) rotateX(var(--open)); transition: transform 0.8s cubic-bezier(.2, .7, .2, 1); }
 .lid-top { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 6px; padding: 18px; background: repeating-linear-gradient(45deg, #d2a46e 0 3px, #cd9e67 3px 6px); border: 1px solid rgba(0, 0, 0, 0.08); backface-visibility: hidden; }
 .lid-inner { position: absolute; inset: 0; background: #c79864; transform: rotateY(180deg); backface-visibility: hidden; }
-.lid-logo { width: 80%; }
+.lid-logo { width: 62%; height: auto; }   /* logo nova: mais alta; fica no alto da tampa, longe da etiqueta */
+.lid-top:has(.lid-logo) { align-content: start; padding-top: 8%; }
 .lid-slogan { margin: 0; color: var(--green-800); font-size: 0.72rem; font-weight: 700; }
 .tag-label { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 1px; width: 92px; padding: 7px 8px; border-radius: 8px; color: #fff; background: #c8402f; line-height: 1.1; text-align: center; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
 .tag-label strong { font-size: 0.74rem; letter-spacing: 0.04em; }
@@ -78,3 +79,42 @@ body.focus-mode .box, body.focus-mode .lid, body.focus-mode .plan, body.focus-mo
 @media (prefers-reduced-motion: reduce) {
   .box, .lid, .plan, .zone, .floor.salon { transition: none; }
 }
+
+/* ---------- Caixa: acabamento (dez/2026) ---------- */
+/* Papelão kraft: fibras finas, pintas claras e luz vindo do alto à esquerda */
+.box { --kraft: #cc9d65; --kraft-esc: #b9884f; --fibras: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.08' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E"); --pintas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='turbulence' baseFrequency='1.6' numOctaves='1' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 1.4 -0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E"); }
+.lid-top { background: linear-gradient(135deg, rgba(255, 240, 215, 0.28), rgba(255, 240, 215, 0) 45%, rgba(90, 55, 20, 0.14)), var(--pintas), var(--fibras), var(--kraft); background-size: auto, 120px 120px, 160px 160px, auto; border: 0; box-shadow: inset 0 0 0 1px rgba(90, 55, 20, 0.25), inset 0 0 0 5px rgba(255, 235, 200, 0.12), inset 0 0 18px rgba(90, 55, 20, 0.22); }
+/* vincos da tampa: as dobras ficam marcadas a 5 px da borda */
+.lid-top::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(90, 55, 20, 0.16); border-radius: 2px; pointer-events: none; }
+.face.side { background: linear-gradient(rgba(255, 235, 200, 0.18), rgba(70, 40, 15, 0.18)), var(--fibras), var(--kraft-esc); background-size: auto, 160px 160px, auto; }
+/* corte do papelão: a onda E (micro-ondulado) aparece na borda de cima das laterais */
+.face.side::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: radial-gradient(circle at 50% 120%, #8c5f30 1.3px, transparent 1.6px) 0 0 / 4px 4px repeat-x, linear-gradient(#e2bd8d, #d4a874); border-bottom: 1px solid rgba(80, 50, 20, 0.35); }
+.face.bottom { background: var(--fibras), #a97a45; background-size: 160px 160px, auto; }
+.lid-inner { background: linear-gradient(rgba(255, 245, 225, 0.25), rgba(0, 0, 0, 0)), var(--fibras), #d7ab76; background-size: auto, 160px 160px, auto; }
+/* Etiqueta: cresce com o texto, não encosta no lacre */
+.tag-label { right: 10px; bottom: 20px; width: auto; min-width: 96px; padding: 6px 10px 7px; justify-items: center; gap: 3px; background: linear-gradient(#d44a37, #b93624); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 2px 3px rgba(60, 20, 10, 0.35); }
+.tag-label strong { font-size: 0.7rem; letter-spacing: 0.03em; white-space: nowrap; }
+.tag-label small { font-size: 0.56rem; white-space: nowrap; }
+.tag-picto { display: grid; place-items: center; width: 22px; height: 22px; margin-bottom: 1px; border-radius: 50%; background: #fff; }
+/* Braille em relevo: celas de 2 × 3 pontos; só os pontos levantados aparecem, com luz e sombra */
+.tag-label .braille { display: flex; gap: 3px; font-size: 0; letter-spacing: 0; }
+.bc { display: grid; grid-template-rows: repeat(3, 3px); grid-auto-flow: column; grid-auto-columns: 3px; gap: 1.5px; }
+.bc b { width: 3px; height: 3px; border-radius: 50%; }
+.bc b.on { background: radial-gradient(circle at 35% 30%, #ffffff 0 35%, #f1d0c8 70%); box-shadow: 0.5px 0.8px 0.6px rgba(70, 10, 5, 0.6); }
+/* Lacre: adesivo de papel com picote para rasgar ao abrir */
+.seal { left: 32%; bottom: -1px; padding: 2px 9px 2px; border-radius: 3px 3px 0 0; background: linear-gradient(#f7c64a, #eaa920); box-shadow: 0 1px 2px rgba(80, 50, 10, 0.3); letter-spacing: 0.06em; }
+.seal::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 3px; border-bottom: 1px dashed rgba(11, 43, 34, 0.45); }
+body.high-contrast .tag-picto { background: #fff; }
+
+/* ---------- Caixa aberta: pizza de calabresa, proporção real e espaço para a tampa (dez/2026) ---------- */
+/* A pizza de 35 cm ocupa 97 % da caixa de 36 cm: sobra 0,5 cm de cada lado, como na ficha técnica. */
+.pizza { inset: 4px; background: none; filter: drop-shadow(0 2px 0 #9c5f24) drop-shadow(0 6px 6px rgba(60, 30, 10, 0.35)); }
+.pizza svg { display: block; width: 100%; height: 100%; }
+/* fundo da caixa: sombra das paredes por dentro */
+.face.bottom { box-shadow: 0 30px 60px rgba(16, 55, 42, 0.25), inset 0 0 22px rgba(70, 40, 15, 0.45); }
+/* lado de dentro da tampa: kraft mais claro, com os vincos e uma leve mancha de vapor no meio */
+.lid-inner { background: radial-gradient(ellipse at 50% 55%, rgba(120, 80, 35, 0.16), transparent 60%), linear-gradient(rgba(255, 245, 225, 0.25), rgba(0, 0, 0, 0)), var(--fibras), #d7ab76; background-size: auto, auto, 160px 160px, auto; box-shadow: inset 0 0 0 6px rgba(255, 240, 215, 0.18), inset 0 0 0 7px rgba(90, 55, 20, 0.2); }
+/* espaço para a tampa aberta: a caixa desce junto com a abertura, para a tampa não ser cortada pelo cartão */
+.scene { height: 460px; }
+.scene.open .box { transform: translateY(86px) rotateX(58deg) rotateZ(var(--rz)); }
+@media (max-width: 760px) { .scene { height: 380px; } .scene.open .box { transform: translateY(66px) rotateX(58deg) rotateZ(var(--rz)); } }

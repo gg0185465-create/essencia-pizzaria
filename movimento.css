@@ -75,7 +75,7 @@
 .plano-page .sub-hero { position: relative; overflow: hidden; }
 .plano-page .sub-hero::after {
   content: ""; position: absolute; z-index: 0; right: -90px; top: 50%; width: clamp(240px, 34vw, 440px); aspect-ratio: 1;
-  background: url("assets/logo-essencia-marca.svg") center / contain no-repeat; opacity: 0.13;
+  background: url("assets/logo-essencia-marca.png") center / contain no-repeat; opacity: 0.13;
   transform: translateY(-50%); pointer-events: none;
 }
 .plano-page .sub-hero .container { position: relative; z-index: 1; }

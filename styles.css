@@ -1620,3 +1620,8 @@ body.high-contrast .seguranca-links .button {
 
 /* Âncoras do menu não ficam escondidas atrás do cabeçalho fixo */
 main [id] { scroll-margin-top: 96px; }
+
+/* Logo nova (dez/2026): a logo inteira, com o nome, no lugar da marca + texto */
+.brand-logo.brand-logo-nova { width: auto; height: 56px; }
+.footer-brand .brand-logo.brand-logo-nova { height: 64px; }
+@media (max-width: 760px) { .brand-logo.brand-logo-nova { height: 46px; } }

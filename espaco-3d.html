@@ -20,14 +20,15 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Essência, pizzaria inclusiva em Caraguatatuba: família à mesa com cadeira de rodas.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/logo-essencia-marca.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-essencia-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="movimento.css">
-  <link rel="stylesheet" href="paginas-fase1.css">
-  <link rel="stylesheet" href="espaco3d.css">
+  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+  <link rel="stylesheet" href="movimento.css?v=2026-12-01">
+  <link rel="stylesheet" href="paginas-fase1.css?v=2026-12-01d">
+  <link rel="stylesheet" href="espaco3d.css?v=2026-12-01b">
   <script type="importmap">
     {
       "imports": {
@@ -38,6 +39,8 @@
   </script>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/postprocessing/GTAOPass.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
 </head>
 <body class="subpage espaco-page">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -45,8 +48,7 @@
 
   <header class="site-header" aria-label="Cabeçalho principal">
     <a class="brand" href="index.html" aria-label="Essência Pizzaria inclusiva, voltar à página inicial">
-      <img class="brand-logo" src="assets/logo-essencia-marca.svg" alt="" width="46" height="46">
-      <span><strong>Essência</strong><small>Pizzaria inclusiva</small></span>
+      <img class="brand-logo brand-logo-nova" src="assets/logo-essencia-claro.png" alt="" width="118" height="57">
     </a>
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="index.html">Nossa história</a>
@@ -86,10 +88,21 @@
             <div class="v3d-loading" id="loading"><span class="spinner" aria-hidden="true"></span><p>Montando a maquete…</p></div>
             <div class="v3d-fallback" id="fallback" hidden>
               <strong>Não deu para abrir o 3D neste aparelho.</strong>
-              <p>Ele precisa de internet e de um navegador com WebGL. Todas as medidas estão na tabela logo abaixo.</p>
+              <p>Ele precisa de internet e de um navegador com WebGL. Tudo o que o 3D mostra está em <a href="#textoLoja">a loja em texto</a>, logo abaixo.</p>
             </div>
             <p class="v3d-hint" id="hint" aria-hidden="true">Arraste para girar · role ou use dois dedos para aproximar · toque numa peça</p>
             <div class="v3d-info" id="info" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="v3d-lentes" id="lentes" role="group" aria-labelledby="lentesTitulo" hidden>
+            <p class="v3d-lentes-titulo" id="lentesTitulo">Perguntas da banca <span>teclas 1 a 4 · setas avançam · Esc volta</span></p>
+            <div class="v3d-lentes-botoes">
+              <button type="button" data-lente="cabe" aria-pressed="false" aria-keyshortcuts="1"><b aria-hidden="true">1</b><span>Cabe no espaço?</span><small>medidas e giro de 1,50 m</small></button>
+              <button type="button" data-lente="quem" aria-pressed="false" aria-keyshortcuts="2"><b aria-hidden="true">2</b><span>Para quem foi pensado?</span><small>percurso e piso tátil</small></button>
+              <button type="button" data-lente="norma" aria-pressed="false" aria-keyshortcuts="3"><b aria-hidden="true">3</b><span>Segue a NBR 9050?</span><small>o que a norma pede</small></button>
+              <button type="button" data-lente="negocio" aria-pressed="false" aria-keyshortcuts="4"><b aria-hidden="true">4</b><span>É um negócio?</span><small>lugares e produção</small></button>
+            </div>
+            <p class="visually-hidden" id="lenteAviso" aria-live="polite"></p>
           </div>
 
           <div class="v3d-toolbar" role="group" aria-label="Controles do 3D">
@@ -105,6 +118,10 @@
         </div>
 
         <div class="v3d-side">
+          <div class="card v3d-lente" id="lenteCard" hidden>
+            <h3 id="lenteTitulo"></h3>
+            <div id="lenteCorpo"></div>
+          </div>
           <div class="card v3d-legend">
             <h3 id="legendTitle">Peças da cozinha</h3>
             <p class="legend-help">Toque num item para ver no 3D.</p>
@@ -118,11 +135,75 @@
         </div>
       </div>
     </section>
+
+    <section class="section v3d-texto-section" aria-labelledby="textoTitulo">
+      <div class="container">
+        <details class="card v3d-texto" id="textoLoja">
+          <summary><h2 id="textoTitulo">A loja em texto</h2><span>a mesma informação do 3D, para ler sem ele ou com leitor de tela</span></summary>
+          <h3>As 10 áreas da loja</h3>
+          <ol class="v3d-texto-areas">
+            <li><strong>Entrada e piso tátil.</strong> Porta de 1,00 m. A faixa tátil de 25 cm leva da calçada ao balcão, às mesas, à área tranquila, à área pet e às portas dos banheiros, com alertas onde o caminho muda. Não entra na cozinha. <small>Desenho do grupo · ABNT NBR 16537</small></li>
+            <li><strong>Área pet.</strong> Cerca de 3,80 × 2,70 m, com caminha, pote de água e piso fácil de limpar, separada do salão e da cozinha. <small>Desenho do grupo</small></li>
+            <li><strong>Balcão de atendimento.</strong> Cerca de 1,90 m, com uma parte rebaixada de 0,80 m de altura e 0,90 m de largura para quem usa cadeira de rodas. <small>Desenho do grupo · ABNT NBR 9050</small></li>
+            <li><strong>Cozinha.</strong> Cerca de 2,70 × 5,30 m (14 m²): bancadas, pia, forno a gás de 45 × 60 cm para 4 pizzas e freezer. A mesma cozinha da Fase 1. <small>Desenho do grupo · Pesquisa de preços</small></li>
+            <li><strong>Salão principal.</strong> 4 mesas de 0,80 × 0,80 m, com tampo a 0,75 m, perto do balcão. <small>Desenho do grupo · ABNT NBR 9050</small></li>
+            <li><strong>Área tranquila.</strong> 3 mesas redondas em cerca de 2,70 × 3,10 m, separada por paredes, com menos barulho e luz mais suave. <small>Desenho do grupo</small></li>
+            <li><strong>Banheiro feminino.</strong> Cerca de 2,50 × 1,50 m. <small>Desenho do grupo</small></li>
+            <li><strong>Banheiro masculino.</strong> Cerca de 2,50 × 1,50 m. <small>Desenho do grupo</small></li>
+            <li><strong>Banheiro acessível.</strong> Cerca de 2,50 × 1,90 m (a norma pede no mínimo 1,50 × 1,70 m), porta de 0,90 m e giro de 1,50 m. Bacia a 0,43 m do piso, com o eixo a 0,40 m da parede, barras de apoio lateral e de fundo a 0,75 m e barra vertical de 0,70 m. Lavatório suspenso a 0,80 m, com barras dos dois lados, espelho a partir de 0,90 m e botão de emergência a 0,40 m do piso. <small>Desenho do grupo · ABNT NBR 9050</small></li>
+            <li><strong>Estacionamento.</strong> Do lado de fora, com vaga de 2,50 × 5,00 m para pessoa com deficiência e faixa de 1,20 m ao lado. <small>Desenho do grupo · ABNT NBR 9050</small></li>
+          </ol>
+          <p class="v3d-note">Loja de cerca de 10,00 × 11,50 m, uns 93 m² construídos. Medidas aproximadas, tiradas da proporção do desenho do caderno do grupo.</p>
+
+          <h3>Cabe no espaço?</h3>
+          <div id="texto-cabe">
+            <p>As cotas mostram as medidas da planta do grupo. O círculo azul é o giro de 1,50 m de uma cadeira de rodas: ele cabe no hall de entrada e no banheiro acessível.</p><p class="lente-fonte">Cada número da tabela abaixo diz de onde veio.</p>
+          </div>
+          <h3>Para quem foi pensado?</h3>
+          <div id="texto-quem">
+            <ul class="lente-pessoas">
+          <li><strong>Quem usa cadeira de rodas</strong><span>Para na vaga com faixa de 1,20 m, entra pela porta de 1,00 m, gira no hall, pede no balcão rebaixado e usa o banheiro acessível, com barras e giro de 1,50 m. É o caminho que a cadeira faz no 3D.</span></li>
+          <li><strong>Quem tem baixa visão</strong><span>Segue o piso tátil da calçada até o balcão, as mesas, a área tranquila e as portas dos banheiros. Os quadrados de alerta avisam onde o caminho muda.</span></li>
+          <li><strong>Quem é autista ou sensível a som e luz</strong><span>Pode comer na área tranquila, separada por paredes, com menos barulho e luz mais suave.</span></li>
+          <li><strong>Quem vem com o cachorro</strong><span>Fica na área pet, separada do salão e da cozinha.</span></li>
+        </ul>
+          </div>
+          <h3>Segue a NBR 9050?</h3>
+          <div id="texto-norma">
+            <p>Só ficam acesos no 3D os elementos que têm regra na norma.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="O que a norma pede e o que o projeto tem"><table class="lente-norma"><thead><tr><th scope="col">Elemento</th><th scope="col">A norma pede</th><th scope="col">O projeto tem</th></tr></thead><tbody>
+          <tr><th scope="row">Porta de entrada</th><td>vão livre de 0,80 m ou mais</td><td>1,00 m</td></tr>
+          <tr><th scope="row">Portas internas</th><td>vão livre de 0,80 m ou mais</td><td>0,90 m</td></tr>
+          <tr><th scope="row">Balcão rebaixado</th><td>0,75 a 0,85 m de altura, 0,90 m de largura ou mais</td><td>0,80 m de altura, 0,90 m de largura</td></tr>
+          <tr><th scope="row">Mesas</th><td>tampo de 0,75 a 0,85 m</td><td>0,75 m</td></tr>
+          <tr><th scope="row">Banheiro acessível</th><td>1,50 × 1,70 m ou mais</td><td>2,50 × 1,90 m</td></tr>
+          <tr><th scope="row">Bacia sanitária</th><td>0,43 a 0,45 m sem o assento; eixo a 0,40 m da parede lateral</td><td>0,43 m; eixo a 0,40 m</td></tr>
+          <tr><th scope="row">Barras da bacia</th><td>lateral e de fundo com 0,80 m ou mais, a 0,75 m; vertical de 0,70 m</td><td>lateral de 1,02 m, fundo de 0,80 m, vertical de 0,70 m</td></tr>
+          <tr><th scope="row">Lavatório</th><td>sem coluna, até 0,80 m, 0,73 m livres embaixo, com barras</td><td>0,80 m, 0,73 m livres, barras dos dois lados</td></tr>
+          <tr><th scope="row">Espelho</th><td>borda inferior a até 0,90 m</td><td>0,90 m</td></tr>
+          <tr><th scope="row">Botão de emergência</th><td>a 0,40 m do piso</td><td>0,40 m</td></tr>
+          <tr><th scope="row">Giro da cadeira</th><td>círculo de 1,50 m</td><td>no banheiro acessível e no hall</td></tr>
+          <tr><th scope="row">Vaga reservada</th><td>2,50 × 5,00 m e faixa de 1,20 m</td><td>2,50 × 5,00 m e faixa de 1,20 m</td></tr>
+          <tr><th scope="row">Piso tátil (NBR 16537)</th><td>faixa direcional de 25 cm e alertas</td><td>faixa de 25 cm e alertas nas mudanças de caminho</td></tr>
+        </tbody></table></div>
+          </div>
+          <h3>É um negócio?</h3>
+          <div id="texto-negocio">
+            <dl class="lente-numeros">
+          <div><dt>14 lugares</dt><dd>8 no salão e 6 na área tranquila. <small>Contagem da planta do grupo</small></dd></div>
+          <div><dt>≈ 15 pizzas por hora</dt><dd>Forno de 4 pizzas, de 8 a 10 minutos por fornada. <small>Pesquisa de preços</small></dd></div>
+          <div><dt>R$ 73,64</dt><dd>Preço médio dos 21 sabores. <small>Cardápio do site</small></dd></div>
+          <div><dt>≈ 93 m²</dt><dd>Construídos, num ponto de cerca de 100 m². <small>Planilha de gastos</small></dd></div>
+        </dl><p>A cozinha é a mesma da Fase 1, agora dentro da loja.</p>
+          </div>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <a class="brand footer-brand" href="index.html"><img class="brand-logo" src="assets/logo-essencia-marca.svg" alt="" width="46" height="46"><span><strong>Essência</strong><small>Pizzaria inclusiva</small></span></a>
+      <a class="brand footer-brand" href="index.html"><img class="brand-logo brand-logo-nova" src="assets/logo-essencia-escuro.png" alt="Essência Pizzaria" width="118" height="57"></a>
       <p>Feita com cuidado, servida com propósito.</p>
       <a href="plano.html">Ver o plano de negócios →</a>
     </div>
@@ -130,6 +211,16 @@
 
   <script src="paginas-fase1.js"></script>
   <script src="movimento.js"></script>
-  <script type="module" src="espaco3d.js"></script>
+  <script type="module" src="espaco3d.js?v=2026-12-01d"></script>
+  <script>
+    // Se o 3D não ficar pronto (sem internet para baixar o three.js, ou erro), mostra o aviso e abre o texto.
+    setTimeout(function () {
+      if (window.v3dPronto) return;
+      var l = document.getElementById("loading"), f = document.getElementById("fallback"), t = document.getElementById("textoLoja");
+      if (l) l.hidden = true;
+      if (f) f.hidden = false;
+      if (t) t.open = true;
+    }, 12000);
+  </script>
 </body>
 </html>

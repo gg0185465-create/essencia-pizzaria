@@ -41,7 +41,7 @@ body.high-contrast .v3d-touch { color: #000000; background: #ffe100; border-colo
 
 .v3d-hint { position: absolute; left: 50%; bottom: 12px; margin: 0; padding: 6px 14px; border-radius: 999px; color: var(--green-900); background: rgba(255, 255, 255, 0.9); font-size: 0.85rem; font-weight: 700; white-space: nowrap; transform: translateX(-50%); pointer-events: none; transition: opacity 400ms ease; }
 .v3d-hint.gone { opacity: 0; }
-.v3d-info { position: absolute; top: 14px; left: 14px; max-width: min(320px, calc(100% - 28px)); padding: 14px 16px; border-left: 6px solid var(--green-700); border-radius: 14px; background: rgba(255, 255, 255, 0.97); box-shadow: var(--shadow); font-size: 0.92rem; line-height: 1.45; }
+.v3d-info { position: absolute; top: 14px; left: 14px; max-width: min(320px, calc(100% - 28px)); padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.97); box-shadow: var(--shadow); font-size: 0.92rem; line-height: 1.45; }
 .v3d-info strong { display: block; color: var(--green-900); font-size: 1.05rem; }
 .v3d-info .size { display: inline-block; margin: 4px 0 6px; padding: 2px 10px; border-radius: 999px; color: var(--green-950); background: var(--yellow); font-weight: 700; }
 .v3d-info p { margin: 0; color: var(--muted); }
@@ -101,3 +101,94 @@ body.high-contrast .v3d-table td:last-child, body.high-contrast .legend-help, bo
 .modo-captura .v3d-card { border-radius: 0; box-shadow: none; }
 .modo-captura .v3d-stage { height: 100vh; }
 .modo-captura .rv { opacity: 1 !important; transform: none !important; }
+
+/* Lentes: as quatro perguntas da banca (loja) */
+.v3d-lentes { padding: 16px 14px 4px; border-top: 1px solid rgba(16, 55, 42, 0.1); }
+.v3d-lentes-titulo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 0 0 10px; color: var(--green-900); font-weight: 700; }
+.v3d-lentes-titulo span { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+.v3d-lentes-botoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.v3d-lentes button { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto auto; gap: 2px 10px; align-items: center; min-height: 72px; padding: 12px 14px; border: 2px solid rgba(16, 55, 42, 0.18); border-radius: var(--radius-md); color: var(--ink); background: var(--white); font: inherit; text-align: left; cursor: pointer; transition: transform 160ms var(--ease-out, ease), border-color 160ms ease, background-color 200ms ease; }
+.v3d-lentes button b { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--white); background: var(--green-700); font-variant-numeric: tabular-nums; }
+.v3d-lentes button span { font-size: 1.05rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.v3d-lentes button small { color: var(--muted); font-size: 0.82rem; line-height: 1.3; }
+.v3d-lentes button[aria-pressed="true"] { color: var(--white); background: var(--green-800); border-color: var(--green-950); }
+.v3d-lentes button[aria-pressed="true"] b { color: var(--green-950); background: var(--yellow); }
+.v3d-lentes button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.85); }
+.v3d-lentes button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.v3d-lentes button:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .v3d-lentes button:hover { border-color: var(--green-700); } }
+
+/* Painel da lente */
+.v3d-lente h3 { color: var(--green-900); }
+.v3d-lente p { margin: 0 0 10px; line-height: 1.5; text-wrap: pretty; }
+.v3d-lente .lente-fonte { color: var(--muted); font-size: 0.88rem; }
+.lente-pessoas { display: grid; gap: 14px; margin: 4px 0 0; padding: 0; list-style: none; }
+.lente-pessoas li { display: grid; gap: 3px; padding-bottom: 14px; border-bottom: 1px solid rgba(16, 55, 42, 0.1); }
+.lente-pessoas li:last-child { padding-bottom: 0; border-bottom: 0; }
+.lente-pessoas strong { color: var(--green-900); }
+.lente-pessoas span { color: var(--ink); font-size: 0.94rem; line-height: 1.5; }
+.lente-norma { width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.35; }
+.lente-norma thead th { padding: 8px; color: var(--white); background: var(--green-800); text-align: left; }
+.lente-norma tbody th, .lente-norma tbody td { padding: 7px 8px; border-bottom: 1px solid rgba(16, 55, 42, 0.1); text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; }
+.lente-norma tbody tr:nth-child(even) { background: #faf6ec; }
+.lente-numeros { display: grid; gap: 14px; margin: 4px 0 14px; }
+.lente-numeros div { display: grid; gap: 2px; }
+.lente-numeros dt { color: var(--green-900); font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lente-numeros dd { margin: 0; line-height: 1.45; }
+.lente-numeros small { display: block; color: var(--muted); font-size: 0.8rem; }
+
+/* Etiquetas das lentes dentro do 3D */
+.lbl.num.apagado { opacity: 0.25; }
+.lbl.note.lente { color: var(--white); background: var(--green-800); font-size: 13px; }
+
+/* Alto contraste */
+body.high-contrast .v3d-lentes button { color: #ffffff; background: #000000; border-color: #ffffff; }
+body.high-contrast .v3d-lentes button[aria-pressed="true"] { color: #000000; background: #ffe600; border-color: #ffe600; }
+body.high-contrast .v3d-lentes button small, body.high-contrast .v3d-lentes-titulo span, body.high-contrast .v3d-lente .lente-fonte, body.high-contrast .lente-numeros small { color: #ffffff; }
+body.high-contrast .v3d-lentes-titulo, body.high-contrast .lente-pessoas strong, body.high-contrast .lente-pessoas span, body.high-contrast .lente-numeros dt { color: #ffffff; }
+body.high-contrast .lente-norma tbody tr:nth-child(even) { background: #111111; }
+body.high-contrast .v3d-lente h3 { color: #ffe600; }
+
+@media (max-width: 760px) {
+  .v3d-lentes-botoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v3d-lentes button { min-height: 64px; padding: 10px 12px; }
+  .v3d-lentes button span { font-size: 0.95rem; }
+}
+.modo-captura .v3d-lentes { display: none !important; }
+.v3d-lentes[hidden], .v3d-side [hidden] { display: none !important; }
+/* leve vinheta nas bordas do palco, como a foto de uma maquete */
+.v3d-stage::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60, 40, 20, 0.16) 100%); }
+body.high-contrast .v3d-stage::after { display: none; }
+
+/* --- Fase 4: auditoria e polimento --- */
+/* card de informação: bolinha da cor da peça no lugar da borda lateral */
+.v3d-info strong i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 4px; background: var(--cor-item, var(--green-700)); vertical-align: 0; }
+/* números das áreas maiores, para ler no projetor */
+.lbl.num { width: 30px; height: 30px; font-size: 14px; }
+/* legenda com alvo de 44 px, como pede o DESIGN.md */
+.v3d-legend button { min-height: 44px; }
+/* atalhos de teclado só fazem sentido onde há teclado */
+@media (pointer: coarse) { .v3d-lentes-titulo span { display: none; } }
+@media (max-width: 760px) { .v3d-lentes button small { display: none; } .v3d-lentes button { min-height: 56px; } }
+
+/* a loja em texto */
+.v3d-texto-section { padding-top: 0; }
+.v3d-texto { padding: 0; border-radius: var(--radius-md); background: var(--white); box-shadow: var(--shadow); }
+.v3d-texto > summary { display: grid; gap: 2px; padding: 18px 22px; border-radius: var(--radius-md); cursor: pointer; list-style: none; }
+.v3d-texto > summary::-webkit-details-marker { display: none; }
+.v3d-texto > summary h2 { display: inline; margin: 0; font-size: 1.2rem; }
+.v3d-texto > summary h2::after { content: " +"; color: var(--green-700); }
+.v3d-texto[open] > summary h2::after { content: " −"; }
+.v3d-texto > summary span { color: var(--muted); font-size: 0.9rem; }
+.v3d-texto > summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.v3d-texto > :not(summary) { margin-left: 22px; margin-right: 22px; }
+.v3d-texto > :last-child { margin-bottom: 22px; }
+.v3d-texto h3 { margin-top: 26px; margin-bottom: 8px; font-size: 1.1rem; color: var(--green-900); }
+.v3d-texto-areas { display: grid; gap: 10px; max-width: 72ch; margin: 0; padding-left: 1.4em; line-height: 1.5; }
+.v3d-texto-areas small, .v3d-texto .lente-numeros small { display: block; color: var(--muted); font-size: 0.82rem; }
+.v3d-texto p, .v3d-texto .lente-pessoas { max-width: 72ch; }
+body.high-contrast .v3d-texto { color: #ffffff; background: #000000; border: 1px solid #ffffff; }
+body.high-contrast .v3d-texto > summary span, body.high-contrast .v3d-texto-areas small, body.high-contrast .v3d-texto h3 { color: #ffffff; }
+.modo-captura .v3d-texto-section { display: none !important; }
+.v3d-toolbar[hidden] { display: none !important; }
+.v3d-labels.no-dims .lbl.note.lente { opacity: 1; }
